@@ -92,6 +92,8 @@ THREE_MODULE=/path/to/three.module.js node --import ./test/setup.mjs test/run_te
 
 ## 第三方元件
 
+完整致謝、版本、來源連結與授權邊界見 **[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)**。
+
 - [three.js](https://threejs.org/) `0.130.0`：由 `index.html` 的 importmap 從 unpkg 載入，僅提供渲染、混合器、IK 等基礎設施；本專案自行編寫 `js/pmx/` 解析與變形邏輯。three.js 依其 MIT License 授權。
 - `ammo.wasm.js`：由頁面載入作為選用物理後端，依其原有的 zlib 授權；取不到時播放器會退化為無物理模式。
 - 倉庫沒有隨附模型、動作、音樂或第三方美術素材；`test/fixtures/` 是 `test/gen_fixtures.py` 產生的小型測試資料。
