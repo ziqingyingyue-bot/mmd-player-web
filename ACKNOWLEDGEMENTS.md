@@ -9,7 +9,7 @@
 | **three.js** | `0.130.0` | [官方網站](https://threejs.org/) · [GitHub](https://github.com/mrdoob/three.js) · [npm](https://www.npmjs.com/package/three) | WebGL 渲染、場景、相機、骨架、混合器、IK、BufferGeometry、ShaderMaterial 等基礎；透過 `index.html` 的 importmap 從 unpkg 載入 | [MIT License](https://github.com/mrdoob/three.js/blob/r130/LICENSE) |
 | **three.js `MMDAnimationHelper` 等 addons** | 隨 three.js `0.130.0` | [MMDAnimationHelper 原始碼 r130](https://github.com/mrdoob/three.js/blob/r130/examples/jsm/animation/MMDAnimationHelper.js) · [examples/jsm](https://github.com/mrdoob/three.js/tree/r130/examples/jsm) | MMD 動畫播放排程、IK、付與、物理與模式切換的輔助器；本專案自行編寫的 `js/pmx/` 解析與變形控制器與它協作 | three.js MIT License |
 | **Ammo.js**（three.js r130 範例隨附的 `ammo.wasm.js`） | three.js `0.130.0` 隨附版本 | [GitHub](https://github.com/kripken/ammo.js) · [three.js examples libs](https://github.com/mrdoob/three.js/tree/r130/examples/js/libs) | 選用物理後端，處理剛體、關節、裙子與頭髮物理；載入失敗時播放器會退化為無物理模式 | [zlib License](https://github.com/kripken/ammo.js/blob/master/LICENSE) |
-| **Bullet Physics**（經 Ammo.js 間接使用） | 依 Ammo.js 內嵌版本 | [Bullet Physics](https://pybullet.org/wordpress/) · [GitHub](https://github.com/bulletphysics/bullet3) | Ammo.js 物理引擎所移植的上游物理庫；其版權與 zlib 許可見 Bullet 倉庫 | zlib License |
+| **Bullet Physics**（經 Ammo.js 間接使用） | 依 Ammo.js 內嵌版本 | [Bullet Physics](https://pybullet.org/) · [GitHub](https://github.com/bulletphysics/bullet3) | Ammo.js 物理引擎所移植的上游物理庫；其版權與 zlib 許可見 Bullet 倉庫 | zlib License |
 
 ## 格式、工具與參考實作
 
