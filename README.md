@@ -98,4 +98,4 @@ THREE_MODULE=/path/to/three.module.js node --import ./test/setup.mjs test/run_te
 
 ## 授權
 
-本專案的原創源碼與文件以 **PolyForm Noncommercial License 1.0.0** 提供，**僅限非商業用途、禁止商用**；如需商業授權，請另行取得書面許可。全文見 [LICENSE](LICENSE)。第三方元件依其各自原有授權，不因本專案而改變。
+本專案的原創源碼與文件以 **MIT License** 提供，允許商業及非商業使用、修改、合併、發佈、再授權與銷售；再分發時請保留版權與授權聲明。全文見 [LICENSE](LICENSE)。此授權不包含或改變第三方元件的原有授權；本軟體按「現狀」提供，不附任何明示或默示擔保。
