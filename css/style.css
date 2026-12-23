@@ -1,0 +1,299 @@
+:root {
+	--bg: #0e1014;
+	--panel: rgba(20, 23, 30, 0.92);
+	--line: rgba(255, 255, 255, 0.08);
+	--text: #d8dde6;
+	--dim: #7d8798;
+	--accent: #4da3ff;
+	--accent-dim: rgba(77, 163, 255, 0.16);
+	--radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+	height: 100%;
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 13px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+	overflow: hidden;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+#app {
+	position: fixed;
+	inset: 0;
+	display: grid;
+	grid-template-columns: 268px 1fr;
+	grid-template-rows: 1fr 56px;
+	grid-template-areas:
+		"panel stage"
+		"panel timeline";
+}
+
+/* ── 面板 ───────────────────────────────────────────── */
+
+#panel {
+	grid-area: panel;
+	background: var(--panel);
+	border-right: 1px solid var(--line);
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding-bottom: 16px;
+	backdrop-filter: blur(12px);
+	scrollbar-width: thin;
+	scrollbar-color: #333 transparent;
+	transition: margin-left 0.25s ease;
+}
+
+#panel::-webkit-scrollbar { width: 6px; }
+#panel::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+#app.folded #panel { margin-left: -268px; }
+
+.panel-head {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 14px;
+	background: var(--panel);
+	border-bottom: 1px solid var(--line);
+}
+
+.logo {
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	font-size: 13px;
+}
+
+.logo span {
+	color: var(--accent);
+	margin-left: 4px;
+	font-weight: 400;
+	opacity: 0.85;
+}
+
+.group {
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--line);
+}
+
+.group h2 {
+	margin: 0 0 10px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	color: var(--dim);
+	text-transform: uppercase;
+}
+
+/* ── 控件 ───────────────────────────────────────────── */
+
+button {
+	font: inherit;
+	color: var(--text);
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 7px 10px;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+button:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.16); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+.btn { width: 100%; text-align: left; }
+.btn.wide { margin-top: 6px; text-align: center; }
+
+.icon {
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.icon.big { width: 40px; height: 40px; font-size: 16px; color: var(--accent); }
+
+.file-row { display: grid; gap: 6px; margin-bottom: 8px; }
+.file-row > span { font-size: 11px; color: var(--dim); }
+
+.url-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.url-row input[type="text"], #modelUrl {
+	flex: 1;
+	min-width: 0;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	color: var(--text);
+	font: inherit;
+	padding: 7px 9px;
+	outline: none;
+}
+
+#modelUrl:focus { border-color: var(--accent); }
+.url-row .btn { width: auto; }
+
+.hint {
+	margin: -2px 0 10px;
+	font-size: 11px;
+	color: var(--dim);
+	line-height: 1.45;
+}
+
+.switch, .mini {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 0;
+	cursor: pointer;
+	color: var(--text);
+}
+
+.switch input, .mini input { accent-color: var(--accent); margin: 0; }
+
+.slider-row {
+	display: grid;
+	grid-template-columns: 44px 1fr;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 4px;
+}
+
+.slider-row > span { font-size: 11px; color: var(--dim); }
+.slider-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+.slider-row input[type="color"] {
+	width: 100%;
+	height: 24px;
+	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: none;
+}
+
+select {
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	color: var(--text);
+	font: inherit;
+	padding: 6px 8px;
+	outline: none;
+	width: 100%;
+}
+
+#morphSelect { width: 100%; }
+
+dl#stats {
+	display: grid;
+	grid-template-columns: 52px 1fr;
+	gap: 4px 8px;
+	margin: 0;
+	font-size: 12px;
+}
+
+dl#stats dt { color: var(--dim); }
+dl#stats dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── 舞台 ───────────────────────────────────────────── */
+
+#stage {
+	grid-area: stage;
+	position: relative;
+	overflow: hidden;
+	background: radial-gradient(circle at 50% 40%, #232833 0%, #0e1014 78%);
+}
+
+#stage canvas { display: block; width: 100%; height: 100%; }
+
+#hud {
+	position: absolute;
+	top: 12px;
+	left: 14px;
+	display: flex;
+	gap: 14px;
+	font-size: 11px;
+	color: var(--dim);
+	letter-spacing: 0.04em;
+	pointer-events: none;
+	font-variant-numeric: tabular-nums;
+}
+
+#hudMsg { color: #9aa4b4; }
+
+#panelUnfold {
+	position: absolute;
+	top: 12px;
+	right: 14px;
+	display: none;
+	background: rgba(20, 23, 30, 0.9);
+}
+
+#app.folded #panelUnfold { display: grid; }
+
+#dropMask {
+	position: absolute;
+	inset: 14px;
+	border: 2px dashed rgba(77, 163, 255, 0.6);
+	border-radius: 14px;
+	background: rgba(77, 163, 255, 0.07);
+	display: none;
+	place-items: center;
+	color: var(--accent);
+	font-size: 15px;
+	letter-spacing: 0.1em;
+	pointer-events: none;
+}
+
+#stage.dragover #dropMask { display: grid; }
+
+/* ── 时间轴 ─────────────────────────────────────────── */
+
+#timeline {
+	grid-area: timeline;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 16px;
+	background: var(--panel);
+	border-top: 1px solid var(--line);
+}
+
+#timeLabel {
+	font-size: 11px;
+	color: var(--dim);
+	font-variant-numeric: tabular-nums;
+	min-width: 104px;
+	text-align: center;
+}
+
+#seek {
+	flex: 1;
+	accent-color: var(--accent);
+	min-width: 80px;
+}
+
+#speedSelect { width: 76px; }
+
+@media (max-width: 720px) {
+	#app { grid-template-columns: 1fr; grid-template-areas: "stage" "timeline"; }
+	#panel {
+		position: fixed;
+		inset: 0 auto 0 0;
+		width: 268px;
+		z-index: 20;
+	}
+	#panelUnfold { display: grid; }
+	#app.folded #panelUnfold { display: grid; }
+	#panelFold { display: none; }
+	#timeLabel { min-width: 84px; }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>three.js · MMD 播放器</title>
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.130.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.130.0/examples/jsm/"
+  }
+}
+</script>
+<!-- Ammo.js：MMD 物理（裙子/头发/刚体）依赖，挂在全局 Ammo，返回 Promise -->
+<script src="https://unpkg.com/three@0.130.0/examples/js/libs/ammo.wasm.js"></script>
+</head>
+<body>
+
+<div id="app">
+
+	<aside id="panel">
+
+		<header class="panel-head">
+			<div class="logo">MMD<span>PLAYER</span></div>
+			<button id="panelFold" class="icon" title="收起面板">«</button>
+		</header>
+
+		<section class="group">
+			<h2>素材</h2>
+
+			<label class="file-row">
+				<span>模型</span>
+				<input id="modelDir" type="file" webkitdirectory multiple hidden>
+				<button class="btn" data-pick="modelDir">选择 PMX 文件夹</button>
+			</label>
+			<p class="hint">文件夹里放 .pmx/.pmd 和贴图目录，本地直接读取</p>
+
+			<div class="url-row">
+				<input id="modelUrl" type="text" placeholder="或填模型 URL：assets/miku/miku_v2.pmx">
+				<button id="loadUrl" class="btn">加载</button>
+			</div>
+
+			<label class="file-row">
+				<span>动作</span>
+				<input id="motionFiles" type="file" accept=".vmd" multiple hidden>
+				<button class="btn" data-pick="motionFiles">选择 VMD（可多选）</button>
+			</label>
+
+			<label class="file-row">
+				<span>相机</span>
+				<input id="cameraFile" type="file" accept=".vmd" hidden>
+				<button class="btn" data-pick="cameraFile">选择相机 VMD</button>
+			</label>
+
+			<label class="file-row">
+				<span>音乐</span>
+				<input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" hidden>
+				<button class="btn" data-pick="audioFile">选择音频</button>
+			</label>
+
+			<label class="slider-row">
+				<span><em id="audioOffsetLabel">0.0s</em></span>
+				<input id="audioOffset" type="range" min="0" max="300" value="0" title="音频延迟：音频比动作晚多少">
+			</label>
+		</section>
+
+		<section class="group">
+			<h2>渲染</h2>
+
+			<label class="switch"><input id="optOutline" type="checkbox" checked><span>描边 Outline</span></label>
+			<label class="switch"><input id="optPhysics" type="checkbox" checked><span>物理</span></label>
+			<label class="switch"><input id="optIK" type="checkbox" checked><span>IK</span></label>
+			<label class="switch"><input id="optGrant" type="checkbox" checked><span>附属骨骼 Grant</span></label>
+			<label class="switch"><input id="optShadow" type="checkbox" checked><span>阴影</span></label>
+			<label class="switch"><input id="optGrid" type="checkbox" checked><span>网格</span></label>
+			<label class="switch"><input id="optBones" type="checkbox"><span>骨骼</span></label>
+
+			<label class="slider-row">
+				<span>主光</span>
+				<input id="optLight" type="range" min="0" max="250" value="95">
+			</label>
+
+			<label class="slider-row">
+				<span>背景</span>
+				<input id="optBg" type="color" value="#1a1d24">
+			</label>
+
+			<label class="switch"><input id="optCameraAnim" type="checkbox" checked><span>相机动画</span></label>
+		</section>
+
+		<section class="group">
+			<h2>表情</h2>
+			<div class="url-row">
+				<select id="morphSelect"><option value="-1">— 没有表情数据 —</option></select>
+			</div>
+			<label class="slider-row">
+				<span>权重</span>
+				<input id="morphWeight" type="range" min="0" max="100" value="0">
+			</label>
+			<button id="morphReset" class="btn wide">全部归零</button>
+		</section>
+
+		<section class="group">
+			<h2>信息</h2>
+			<dl id="stats">
+				<dt>模型</dt><dd id="statModel">—</dd>
+				<dt>顶点</dt><dd id="statVerts">—</dd>
+				<dt>材质</dt><dd id="statMats">—</dd>
+				<dt>骨骼</dt><dd id="statBones">—</dd>
+				<dt>变形</dt><dd id="statMorphs">—</dd>
+				<dt>SDEF</dt><dd id="statSdef">—</dd>
+				<dt>时长</dt><dd id="statDur">—</dd>
+			</dl>
+		</section>
+
+	</aside>
+
+	<main id="stage">
+		<div id="hud">
+			<span id="hudFps">0 FPS</span>
+			<span id="hudMsg">拖一个模型文件夹进来</span>
+		</div>
+		<div id="dropMask"><div>松手载入</div></div>
+		<button id="panelUnfold" class="icon" title="展开面板">»</button>
+	</main>
+
+	<footer id="timeline">
+		<button id="btnPlay" class="icon big" title="播放 / 暂停 (Space)">▶</button>
+		<button id="btnStop" class="icon" title="停止">■</button>
+		<span id="timeLabel">00:00.0 / 00:00.0</span>
+		<input id="seek" type="range" min="0" max="10000" value="0" step="1">
+		<label class="mini"><input id="optLoop" type="checkbox" checked><span>循环</span></label>
+		<select id="speedSelect" title="播放速度">
+			<option value="0.25">0.25×</option>
+			<option value="0.5">0.5×</option>
+			<option value="1" selected>1×</option>
+			<option value="1.5">1.5×</option>
+			<option value="2">2×</option>
+		</select>
+		<button id="btnShot" class="icon" title="截图 PNG">⤓</button>
+	</footer>
+
+</div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
